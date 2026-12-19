@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Top-left finder bracket -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M31,31h14v5h-9v9h-5z" />
+    <!-- Top-right finder bracket -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M63,31h14v14h-5v-9h-9z" />
+    <!-- Bottom-left finder bracket -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M31,63h5v9h9v5h-14z" />
+    <!-- Bottom-right finder bracket -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M72,63h5v14h-14v-5h9z" />
+    <!-- 3x3 optical data cells inside -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M41,41h7v7h-7z M50.5,41h7v7h-7z M60,41h7v7h-7z
+                          M41,50.5h7v7h-7z M60,50.5h7v7h-7z
+                          M41,60h7v7h-7z M50.5,60h7v7h-7z M60,60h7v7h-7z" />
+    <path
+        android:fillColor="#A7B4FF"
+        android:pathData="M50.5,50.5h7v7h-7z" />
+</vector>
