@@ -42,56 +42,67 @@ import com.karuhundeveloper.cameratransfer.ui.theme.AirGapTheme
 import kotlin.math.roundToInt
 
 /**
- * AirGapStream brand mark: a rounded Optical Indigo badge containing 4 crisp viewfinder
- * brackets framing a 3x3 optical data cell grid.
+ * AirGapStream brand mark: Swiss minimalist optical viewfinder — matte Signal Vermilion tile,
+ * 4 crisp corner brackets, and two interlocking white/obsidian planes separated by an air gap.
  */
 @Composable
 fun AirGapMark(
     modifier: Modifier = Modifier,
-    tint: Color = AirGapTheme.palette.accent,
 ) {
     Canvas(modifier = modifier) {
         val w = size.width
         val h = size.height
 
         drawRoundRect(
-            color = tint,
-            topLeft = Offset(w * 0.06f, h * 0.06f),
-            size = Size(w * 0.88f, h * 0.88f),
-            cornerRadius = CornerRadius(w * 0.24f, w * 0.24f),
+            color = Color(0xFFD1431B),
+            topLeft = Offset(0f, 0f),
+            size = Size(w, h),
+            cornerRadius = CornerRadius(w * 0.22f, w * 0.22f),
         )
 
-        val stroke = Stroke(width = w * 0.055f, cap = StrokeCap.Round, join = StrokeJoin.Round)
-        val fg = Color(0xFFFFFFFF)
-        val pad = w * 0.22f
-        val arm = w * 0.14f
+        val fg = Color(0xFFFAFAF8)
+        val dark = Color(0xFF141416)
+        val sw = w * 0.052f
+        val stroke = Stroke(width = sw, cap = StrokeCap.Butt, join = StrokeJoin.Miter)
+        val pad = w * 0.19f
+        val arm = w * 0.16f
 
-        // 4 corner viewfinder brackets
-        val path = Path().apply {
+        val brackets = Path().apply {
             moveTo(pad, pad + arm); lineTo(pad, pad); lineTo(pad + arm, pad)
             moveTo(w - pad - arm, pad); lineTo(w - pad, pad); lineTo(w - pad, pad + arm)
             moveTo(w - pad, h - pad - arm); lineTo(w - pad, h - pad); lineTo(w - pad - arm, h - pad)
             moveTo(pad + arm, h - pad); lineTo(pad, h - pad); lineTo(pad, h - pad - arm)
         }
-        drawPath(path, color = fg, style = stroke)
+        drawPath(brackets, color = fg, style = stroke)
 
-        // 3x3 optical cell grid inside brackets
-        val cell = w * 0.088f
-        val gap = w * 0.042f
-        val total = cell * 3f + gap * 2f
-        val ox = (w - total) * 0.5f
-        val oy = (h - total) * 0.5f
-        for (r in 0 until 3) {
-            for (c in 0 until 3) {
-                val cellColor = if (r == 1 && c == 1) Color(0xFFB3BEFF) else fg
-                drawRoundRect(
-                    color = cellColor,
-                    topLeft = Offset(ox + c * (cell + gap), oy + r * (cell + gap)),
-                    size = Size(cell, cell),
-                    cornerRadius = CornerRadius(cell * 0.22f, cell * 0.22f),
-                )
-            }
+        // Top-left white L-plane (screen transmitter)
+        val tlPlane = Path().apply {
+            moveTo(w * 0.29f, h * 0.29f)
+            lineTo(w * 0.56f, h * 0.29f)
+            lineTo(w * 0.56f, h * 0.415f)
+            lineTo(w * 0.415f, h * 0.415f)
+            lineTo(w * 0.415f, h * 0.56f)
+            lineTo(w * 0.29f, h * 0.56f)
+            close()
         }
+        drawPath(tlPlane, color = fg)
+
+        // Center obsidian node + bottom-right L-plane (camera receiver)
+        drawRect(
+            color = dark,
+            topLeft = Offset(w * 0.455f, h * 0.455f),
+            size = Size(w * 0.125f, h * 0.125f),
+        )
+        val brPlane = Path().apply {
+            moveTo(w * 0.61f, h * 0.455f)
+            lineTo(w * 0.71f, h * 0.455f)
+            lineTo(w * 0.71f, h * 0.71f)
+            lineTo(w * 0.455f, h * 0.71f)
+            lineTo(w * 0.455f, h * 0.61f)
+            lineTo(w * 0.61f, h * 0.61f)
+            close()
+        }
+        drawPath(brPlane, color = dark)
     }
 }
 

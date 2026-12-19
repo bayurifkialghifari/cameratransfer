@@ -27,7 +27,7 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 
 - Never fabricate FPS, calibration, drop, or block-progress metrics.
 - Report honest optical throughput and practical size limits.
-- Single UI accent color: **Optical Indigo** (`#3B4FE4` light, `#7C8CFF` dark) on cool slate/obsidian base.
+- Single UI accent color: **Signal Vermilion** (`#D1431B` light, `#F06A3E` dark) on matte neutral zinc/carbon base.
 - Check both light and dark themes.
 
 ## Git workflow rules

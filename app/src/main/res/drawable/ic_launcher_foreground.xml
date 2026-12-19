@@ -4,29 +4,28 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Top-left finder bracket -->
+    <!-- 4 razor-sharp white viewfinder brackets -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M31,31h14v5h-9v9h-5z" />
-    <!-- Top-right finder bracket -->
+        android:fillColor="#FAFAF8"
+        android:pathData="M27,27h16v3.8h-12.2v12.2h-3.8z" />
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M63,31h14v14h-5v-9h-9z" />
-    <!-- Bottom-left finder bracket -->
+        android:fillColor="#FAFAF8"
+        android:pathData="M65,27h16v16h-3.8v-12.2h-12.2z" />
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M31,63h5v9h9v5h-14z" />
-    <!-- Bottom-right finder bracket -->
+        android:fillColor="#FAFAF8"
+        android:pathData="M27,65h3.8v12.2h12.2v3.8h-16z" />
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M72,63h5v14h-14v-5h9z" />
-    <!-- 3x3 optical data cells inside -->
+        android:fillColor="#FAFAF8"
+        android:pathData="M77.2,65h3.8v16h-16v-3.8h12.2z" />
+    <!-- Top-left white L-plane (screen transmitter) -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M41,41h7v7h-7z M50.5,41h7v7h-7z M60,41h7v7h-7z
-                          M41,50.5h7v7h-7z M60,50.5h7v7h-7z
-                          M41,60h7v7h-7z M50.5,60h7v7h-7z M60,60h7v7h-7z" />
+        android:fillColor="#FAFAF8"
+        android:pathData="M35.5,35.5h23v10.2h-12.8v12.8h-10.2z" />
+    <!-- Bottom-right obsidian L-plane + core block (camera receiver separated by air gap) -->
     <path
-        android:fillColor="#A7B4FF"
-        android:pathData="M50.5,50.5h7v7h-7z" />
+        android:fillColor="#141416"
+        android:pathData="M49.5,49.5h11.2v11.2h-11.2z" />
+    <path
+        android:fillColor="#141416"
+        android:pathData="M63.2,49.5h9.3v23h-23v-9.3h13.7z" />
 </vector>

@@ -283,7 +283,7 @@ fun ReceiveScreen(
                 )
                 // Highlight TL corner anchor to show orientation lock
                 drawCircle(
-                    color = Color(0xFF7C8CFF),
+                    color = Color(0xFFF06A3E),
                     radius = 7.dp.toPx(),
                     center = Offset(q[0] * w, q[1] * h),
                 )
@@ -321,7 +321,7 @@ fun ReceiveScreen(
             FilledTonalIconButton(
                 onClick = onClose,
                 colors = IconButtonDefaults.filledTonalIconButtonColors(
-                    containerColor = Color(0xB30F1420),
+                    containerColor = Color(0xB3111216),
                     contentColor = Color.White,
                 ),
             ) {
@@ -332,7 +332,7 @@ fun ReceiveScreen(
 
             Surface(
                 shape = RoundedCornerShape(16.dp),
-                color = Color(0xB30F1420),
+                color = Color(0xB3111216),
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
@@ -369,7 +369,7 @@ fun ReceiveScreen(
                     cameraRef?.cameraControl?.enableTorch(next)
                 },
                 colors = IconButtonDefaults.filledTonalIconButtonColors(
-                    containerColor = if (torchOn) palette.accent else Color(0xB30F1420),
+                    containerColor = if (torchOn) palette.accent else Color(0xB3111216),
                     contentColor = Color.White,
                 ),
             ) {
@@ -383,7 +383,7 @@ fun ReceiveScreen(
         // Bottom live telemetry & real block coverage card
         Surface(
             shape = RoundedCornerShape(24.dp),
-            color = Color(0xE6101521),
+            color = Color(0xE6111216),
             modifier = Modifier
                 .fillMaxWidth()
                 .navigationBarsPadding()
@@ -396,7 +396,7 @@ fun ReceiveScreen(
                     Text(
                         text = profileLabel(profile) + " · ${profile.gridSize}×${profile.gridSize} · ${profile.colorCount}c",
                         style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
-                        color = Color(0xFF9EA9FF),
+                        color = Color(0xFFF59B7B),
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
@@ -424,8 +424,8 @@ fun ReceiveScreen(
                     Spacer(modifier = Modifier.height(8.dp))
                     LinearProgressIndicator(
                         progress = { prog.fraction.coerceIn(0f, 1f) },
-                        color = Color(0xFF7C8CFF),
-                        trackColor = Color(0xFF232B3D),
+                        color = Color(0xFFF06A3E),
+                        trackColor = Color(0xFF262930),
                         modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
                     )
                     Spacer(modifier = Modifier.height(10.dp))

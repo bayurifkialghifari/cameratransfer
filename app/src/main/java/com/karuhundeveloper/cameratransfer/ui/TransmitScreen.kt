@@ -183,7 +183,7 @@ fun TransmitScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0A0D14))
+            .background(Color(0xFF0C0D0F))
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -248,7 +248,7 @@ fun TransmitScreen(
                 FilledTonalIconButton(
                     onClick = onClose,
                     colors = IconButtonDefaults.filledTonalIconButtonColors(
-                        containerColor = Color(0xFF1A2030),
+                        containerColor = Color(0xFF1C1E24),
                         contentColor = Color.White,
                     ),
                 ) {
@@ -266,7 +266,7 @@ fun TransmitScreen(
                     Text(
                         text = "${formatBytes(source.originalBytes.size)} · K=${encoder.sourceBlocks} · ${source.profile.name}",
                         style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
-                        color = Color(0xFFA8B3C9),
+                        color = Color(0xFFA1A5AE),
                     )
                 }
                 Surface(
@@ -291,7 +291,7 @@ fun TransmitScreen(
                         ),
                         color = when {
                             paused -> Color(0xFFFFCF7D)
-                            isSystematic -> Color(0xFFA6B2FF)
+                            isSystematic -> Color(0xFFF7A283)
                             else -> Color(0xFF6CE5AE)
                         },
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
@@ -309,7 +309,7 @@ fun TransmitScreen(
             ) {
                 Surface(
                     shape = RoundedCornerShape(18.dp),
-                    color = Color(0xFF151B28),
+                    color = Color(0xFF16181D),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Row(
@@ -326,7 +326,7 @@ fun TransmitScreen(
                             Text(
                                 text = "Loop ${formatDuration(elapsedSec)} · ${if (source.packed.encrypted) "AES-256" else "Plain"}",
                                 style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
-                                color = Color(0xFF9AA6BF),
+                                color = Color(0xFF9699A1),
                             )
                         }
                         FilledTonalIconButton(
@@ -349,7 +349,7 @@ fun TransmitScreen(
                 Text(
                     text = stringResource(R.string.tx_hint_tap_hud),
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color(0xFF7B879E),
+                    color = Color(0xFF747882),
                 )
             }
         }

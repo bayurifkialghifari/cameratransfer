@@ -55,6 +55,6 @@ The erasure code is a **Raptor-family Systematic LT Fountain Code with GF(2) Gau
 ## Visual identity
 
 Distinct from sibling app `ToneDrop` (warm paper + acoustic teal):
-- **Light**: cool slate-paper `#F4F6FA`, surface `#FFFFFF`, accent **Optical Indigo** `#3B4FE4`
-- **Dark**: obsidian-navy `#0A0D14`, surface `#131824`, accent **Electric Indigo** `#7C8CFF`
+- **Light**: matte neutral studio paper `#F5F5F2`, surface `#FFFFFF`, accent **Signal Vermilion** `#D1431B`
+- **Dark**: obsidian carbon `#0C0D0F`, surface `#15161A`, accent **Signal Vermilion** `#F06A3E`
 - Vivid calibrated RGB/CMY colors appear **only** inside the optical barcode matrix itself.

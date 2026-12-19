@@ -32,9 +32,8 @@ object ColorPalette {
     val QUIET_WHITE = 0xFFF8FAFC.toInt()
     val FINDER_DARK = 0xFF0A0C12.toInt()
     val FINDER_LIGHT = 0xFFF8FAFC.toInt()
-    // Subtle indigo dot inside the top-left finder center to distinguish 0/90/180/270 deg cleanly
-    // while still reading strongly dark vs. white on luminance scans.
-    val ORIENTATION_MARKER = 0xFF283068.toInt()
+    // Dark neutral orientation cue inside the top-left finder separator to resolve rotation cleanly.
+    val ORIENTATION_MARKER = 0xFF1E2024.toInt()
 
     fun forCount(colorCount: Int): IntArray = when (colorCount) {
         4 -> PALETTE_4
