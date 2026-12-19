@@ -102,7 +102,7 @@ class YuvFrameSampler {
     private fun mapToSrcX(dx: Float, dy: Float): Int = when (rotDeg) {
         90 -> dy.toInt()
         180 -> (srcW - 1 - dx.toInt())
-        270 -> (srcH - 1 - dy.toInt())
+        270 -> (srcW - 1 - dy.toInt())
         else -> dx.toInt()
     }
 

@@ -71,7 +71,7 @@ class OpticalFrameAnalyzer(
                 fpsWindowStartNs = now
             }
 
-            if (!sampler.load(image, maxDim = 640)) return
+            if (!sampler.load(image, maxDim = 800)) return
 
             totalSeen++
             fpsWindowFrames++
