@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AirGapStream"
+rootProject.name = "CameraTransfer"
 include(":app")

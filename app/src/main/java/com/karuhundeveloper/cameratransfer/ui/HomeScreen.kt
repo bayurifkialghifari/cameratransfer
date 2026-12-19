@@ -45,7 +45,7 @@ import com.karuhundeveloper.cameratransfer.ui.theme.AirGapTheme
 import com.karuhundeveloper.cameratransfer.util.formatBytes
 
 /**
- * Distinct AirGapStream home screen: cool Optical Indigo identity with a dual-action
+ * Distinct CameraTransfer home screen: Signal Vermilion identity with a dual-action
  * Send (Screen) / Receive (Camera) grid, profile selector, and bottom session card.
  */
 @Composable

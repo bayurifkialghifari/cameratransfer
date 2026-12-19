@@ -191,7 +191,7 @@ object PayloadEnvelope {
     }
 
     fun unpack(envelopeBytes: ByteArray, passphrase: String? = null): UnpackResult {
-        val meta = inspect(envelopeBytes) ?: return UnpackResult.Error("Invalid AirGapStream envelope header")
+        val meta = inspect(envelopeBytes) ?: return UnpackResult.Error("Invalid CameraTransfer envelope header")
         var bodyOffset = meta.headerEndOffset
         var body = envelopeBytes.copyOfRange(bodyOffset, envelopeBytes.size)
 

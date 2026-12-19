@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AirGapStream</string>
+    <string name="app_name">CameraTransfer</string>
     <string name="brand_tagline">OPTICAL FOUNTAIN TRANSFER</string>
     <string name="brand_subtitle">Zero-ACK screen-to-camera file streaming with Fountain Codes, color calibration, and real-time perspective homography.</string>
 
@@ -58,7 +58,7 @@
     <string name="rx_stats_line">OK %1$d · RS %2$d · Drop %3$d · Cal %4$d%%</string>
     <string name="rx_overhead">+%1$.1f%% oh</string>
     <string name="rx_permission_title">Camera access needed</string>
-    <string name="rx_permission_body">AirGapStream uses the camera strictly offline to decode color barcode streams. Nothing is recorded or uploaded.</string>
+    <string name="rx_permission_body">CameraTransfer uses the camera strictly offline to decode color barcode streams. Nothing is recorded or uploaded.</string>
     <string name="torch">Flashlight</string>
 
     <string name="reconstructed_title">File Reconstructed</string>
@@ -87,7 +87,7 @@
     <string name="clear_log_title">Clear session log?</string>
     <string name="clear_log_body">This removes in-memory transfer records only.</string>
 
-    <string name="menu_title">AirGapStream</string>
+    <string name="menu_title">CameraTransfer</string>
     <string name="menu_loopback">Run Optical Loopback Test</string>
     <string name="menu_loopback_desc" formatted="false">Simulates glare, tilt, warm tint &amp; 35% dropped frames</string>
     <string name="menu_history">Transfer Log</string>
@@ -96,7 +96,7 @@
     <string name="menu_help_desc">Fountain codes, calibration &amp; offline limits</string>
     <string name="menu_clear">Clear session log</string>
 
-    <string name="help_title">How AirGapStream Works</string>
+    <string name="help_title">How CameraTransfer Works</string>
     <string name="help_fountain_title">1. Zero-ACK Fountain Codes</string>
     <string name="help_fountain_body" formatted="false">Uses a Systematic Luby Transform (LT) code with Robust Soliton degree distribution and on-the-fly GF(2) Gaussian Elimination. The sender streams blocks forever without a return channel; even with 30–50% lost frames, the file reconstructs 100% intact once rank reaches K.</string>
     <string name="help_optical_title">2. Homography &amp; Color Calibration</string>

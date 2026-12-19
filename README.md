@@ -1,4 +1,4 @@
-# AirGapStream
+# CameraTransfer
 
 Strictly offline Android screen-to-camera file transfer using **Fountain Codes (Zero-ACK Erasure Coding)**, **per-frame color calibration**, and **real-time perspective homography**.
 

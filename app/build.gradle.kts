@@ -19,10 +19,10 @@ fun signingValue(env: String, property: String): String? =
     System.getenv(env)?.takeIf { it.isNotBlank() }
         ?: localSigning.getProperty(property)?.takeIf { it.isNotBlank() }
 
-val releaseStore = signingValue("AIRGAPSTREAM_KEYSTORE", "storeFile")
-val releaseStorePassword = signingValue("AIRGAPSTREAM_KEYSTORE_PASSWORD", "storePassword")
-val releaseKeyAlias = signingValue("AIRGAPSTREAM_KEY_ALIAS", "keyAlias")
-val releaseKeyPassword = signingValue("AIRGAPSTREAM_KEY_PASSWORD", "keyPassword")
+val releaseStore = signingValue("CAMERATRANSFER_KEYSTORE", "storeFile")
+val releaseStorePassword = signingValue("CAMERATRANSFER_KEYSTORE_PASSWORD", "storePassword")
+val releaseKeyAlias = signingValue("CAMERATRANSFER_KEY_ALIAS", "keyAlias")
+val releaseKeyPassword = signingValue("CAMERATRANSFER_KEY_PASSWORD", "keyPassword")
 val hasReleaseSigning =
     releaseStore != null && releaseStorePassword != null &&
         releaseKeyAlias != null && releaseKeyPassword != null

@@ -2,7 +2,7 @@
 
 ## Architecture
 
-AirGapStream is a single-module Kotlin + Jetpack Compose Android app built around a **zero-Android-dependency** pure-Kotlin optical & erasure-coding engine in `codec/`.
+CameraTransfer is a single-module Kotlin + Jetpack Compose Android app built around a **zero-Android-dependency** pure-Kotlin optical & erasure-coding engine in `codec/`.
 
 ```text
 app/src/main/java/com/karuhundeveloper/cameratransfer/

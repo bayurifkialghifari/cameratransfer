@@ -182,7 +182,7 @@ fun AirGapRoot(
                                     context.startActivity(
                                         Intent(
                                             Intent.ACTION_VIEW,
-                                            Uri.parse("https://github.com/karuhundeveloper/AirGapStream"),
+                                            Uri.parse("https://github.com/bayurifkialghifari/cameratransfer"),
                                         ),
                                     )
                                 }.onFailure { showToast(noBrowserMsg) }
