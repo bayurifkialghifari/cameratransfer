@@ -165,7 +165,6 @@ fun AirGapRoot(
                         SubScreen.HOME -> HomeScreen(
                             profile = ui.profile,
                             history = ui.history,
-                            loopbackRunning = ui.loopbackRunning,
                             onSelectProfile = { p ->
                                 AppState.setProfile(p)
                                 Prefs.saveProfile(context, p)
@@ -175,7 +174,6 @@ fun AirGapRoot(
                                 AppState.resetRx()
                                 AppState.setMode(AppMode.RECEIVING)
                             },
-                            onRunLoopback = { runLoopback() },
                             onOpenHistory = { screen = SubScreen.HISTORY },
                             onOpenMenu = { showMenu = true },
                             onOpenHelp = { showHelp = true },

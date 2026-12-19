@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,12 +18,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.rounded.ScreenShare
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.QrCodeScanner
-import androidx.compose.material.icons.automirrored.rounded.ScreenShare
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -54,11 +52,9 @@ import com.karuhundeveloper.cameratransfer.util.formatBytes
 fun HomeScreen(
     profile: TransferProfile,
     history: List<TransferEntry>,
-    loopbackRunning: Boolean,
     onSelectProfile: (TransferProfile) -> Unit,
     onOpenSend: () -> Unit,
     onOpenReceive: () -> Unit,
-    onRunLoopback: () -> Unit,
     onOpenHistory: () -> Unit,
     onOpenMenu: () -> Unit,
     onOpenHelp: () -> Unit,
@@ -196,7 +192,7 @@ fun HomeScreen(
             }
         }
 
-        // Bottom session card with quick Loopback button
+        // Bottom session card — calm full-width log summary without clutter
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
@@ -259,28 +255,12 @@ fun HomeScreen(
                     )
                 }
 
-                Button(
-                    onClick = onRunLoopback,
-                    enabled = !loopbackRunning,
-                    shape = RoundedCornerShape(18.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = palette.accentSoft,
-                        contentColor = palette.accent,
-                        disabledContainerColor = palette.surfaceMuted,
-                        disabledContentColor = palette.muted,
-                    ),
-                    elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp),
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
-                ) {
-                    Text(
-                        text = if (loopbackRunning) {
-                            stringResource(R.string.action_loopback_running)
-                        } else {
-                            stringResource(R.string.action_loopback)
-                        },
-                        style = MaterialTheme.typography.labelLarge,
-                    )
-                }
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                    contentDescription = stringResource(R.string.history_title),
+                    tint = palette.muted,
+                    modifier = Modifier.size(22.dp),
+                )
             }
         }
     }
