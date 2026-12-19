@@ -4,6 +4,12 @@ Strictly offline Android screen-to-camera file transfer using **Fountain Codes (
 
 Send real files (configs, keys, images, documents, encrypted archives, small APKs/binaries) from Phone A's screen to Phone B's camera with **no Wi-Fi, no Bluetooth, no NFC, and no cables**.
 
+## Screenshots
+
+| Light | Dark |
+| :---: | :---: |
+| <img src="docs/screenshots/home-light.png" width="260" alt="CameraTransfer Light theme" /> | <img src="docs/screenshots/home-dark.png" width="260" alt="CameraTransfer Dark theme" /> |
+
 ## How it works
 
 1. **Zero-ACK Fountain Codes (`codec/FountainEncoder.kt`, `FountainDecoder.kt`)**
