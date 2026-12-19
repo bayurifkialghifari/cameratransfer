@@ -56,10 +56,12 @@ class FountainCodecTest {
                     decoder.isComplete,
                 )
                 assertArrayEquals(data, decoder.reconstructedBytes())
-                // GF(2) GE overhead should remain remarkably low even under heavy drops.
+                // GF(2) GE keeps coding overhead tight even under 40–75% random drops.
+                // Tiny K (<=16) naturally sees small-integer variance (+2..6 packets).
+                val maxOverhead = if (encoder.sourceBlocks <= 16) 0.65f else 0.25f
                 assertTrue(
-                    "Unexpectedly high overhead ${decoder.progress().overheadRatio} for K=${encoder.sourceBlocks}",
-                    decoder.progress().overheadRatio < 0.35f,
+                    "Unexpectedly high overhead ${decoder.progress().overheadRatio} for K=${encoder.sourceBlocks} drop=$dropRate",
+                    decoder.progress().overheadRatio <= maxOverhead,
                 )
             }
         }

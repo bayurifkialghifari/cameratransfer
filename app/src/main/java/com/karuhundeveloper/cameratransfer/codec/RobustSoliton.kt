@@ -103,6 +103,11 @@ object RobustSoliton {
         if (deg > maxDeg) {
             deg = 2 + rng.nextInt(maxDeg - 1)
         }
+        // In the rateless parity pass (after systematic pass 0..k-1), prefer degree >= 2 when k >= 4
+        // so parity symbols combine missing source blocks instead of repeating singletons.
+        if (deg == 1 && k >= 4) {
+            deg = 2 + rng.nextInt(min(k - 1, maxOf(2, k / 2)))
+        }
 
         // Select [deg] unique indices via partial Fisher-Yates / rejection set.
         if (deg == 1) return intArrayOf(rng.nextInt(k))

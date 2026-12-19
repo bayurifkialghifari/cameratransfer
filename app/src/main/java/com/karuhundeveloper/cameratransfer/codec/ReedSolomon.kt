@@ -89,13 +89,16 @@ object ReedSolomon {
         if (errCount == 0 || errCount * 2 > eccSymbols) return null
 
         // Chien search for error positions.
+        // Lambda(x) = prod (1 - X_k * x) where X_k = alpha^(n - 1 - pos_k).
+        // Therefore evaluating at x = X_k^-1 = alpha^(-power) gives Lambda(alpha^-power) = 0.
         val errPositions = IntArray(errCount)
         var found = 0
-        for (i in 0 until n) {
-            val eval = GaloisField.polyEval(errLoc, GaloisField.exp(i))
-            if (eval == 0) {
+        for (pos in 0 until n) {
+            val power = n - 1 - pos
+            val xInv = GaloisField.exp(-power)
+            if (GaloisField.polyEval(errLoc, xInv) == 0) {
                 if (found >= errCount) return null
-                errPositions[found++] = n - 1 - i
+                errPositions[found++] = pos
             }
         }
         if (found != errCount) return null
@@ -106,13 +109,12 @@ object ReedSolomon {
         val omegaStart = maxOf(0, product.size - eccSymbols)
         val errEval = product.copyOfRange(omegaStart, product.size)
 
-        // X_k = alpha^(n - 1 - pos_k) for Forney's formula (fcr = 0).
-        val xInvList = IntArray(errCount) { idx ->
-            val power = n - 1 - errPositions[idx]
-            GaloisField.exp(power)
-        }
+        // X_k = alpha^(n - 1 - pos_k), X_k^-1 = alpha^(-(n - 1 - pos_k)) for fcr = 0.
         val xList = IntArray(errCount) { idx ->
-            GaloisField.inverse(xInvList[idx])
+            GaloisField.exp(n - 1 - errPositions[idx])
+        }
+        val xInvList = IntArray(errCount) { idx ->
+            GaloisField.exp(-(n - 1 - errPositions[idx]))
         }
 
         for (i in 0 until errCount) {
@@ -125,8 +127,9 @@ object ReedSolomon {
                 denom = GaloisField.mul(denom, term)
             }
             val num = GaloisField.polyEval(errEval, xiInv)
-            // With fcr = 0, magnitude = X_i * Omega(X_i^-1) / denom.
-            val magnitude = GaloisField.mul(xList[i], GaloisField.div(num, denom))
+            // Lambda'(X_i^-1) = X_i * prod_{j!=i}(1 xor X_j * X_i^-1); with fcr = 0,
+            // magnitude = X_i * Omega(X_i^-1) / Lambda'(X_i^-1) = Omega(X_i^-1) / denom.
+            val magnitude = GaloisField.div(num, denom)
             msg[errPositions[i]] = msg[errPositions[i]] xor magnitude
         }
 
