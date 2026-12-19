@@ -102,7 +102,7 @@
     <string name="help_optical_title">2. Homografi &amp; Kalibrasi Warna</string>
     <string name="help_optical_body">Deteksi finder 1:1:3:1:1 murni Kotlin menyelesaikan homografi perspektif DLT 3×3 di tiap frame. Patch warna di keempat tepi mengkompensasi white balance, Night Shift, dan silau, dilindungi Reed-Solomon terinterleave serta CRC-32C.</string>
     <string name="help_privacy_title">3. Offline Murni &amp; Batas Nyata</string>
-    <string name="help_privacy_body">Hanya memakai izin CAMERA — tanpa INTERNET, Wi-Fi, NFC, atau Bluetooth. Log hanya di memori. Kecepatan nyata ~1.5–7.5 KB/d tergantung profil &amp; cahaya, ideal untuk kunci, konfigurasi, dokumen, arsip terenkripsi, dan biner kecil.</string>
+    <string name="help_privacy_body" formatted="false">Hanya izin CAMERA — tanpa INTERNET, Wi-Fi, NFC, atau Bluetooth. Log hanya di memori.\n\nKecepatan asli (0% / 35% frame hilang):\n• Kuat (100 B/f): ~1.0 / 0.6 KB/d · ~17.5–27 mnt per 1 MB (maks ~200 KB/stream)\n• Seimbang (272 B/f): ~3.7 / 2.4 KB/d · ~4.6–7.1 mnt per 1 MB (maks ~544 KB/stream)\n• Turbo (512 B/f): ~7.5 / 4.9 KB/d · ~2.3–3.5 mnt per 1 MB (maks ~1 MB/stream)\n\nTips: kompresi Deflate mengecilkan teks/JSON 3–5×. Batas satu stream saat ini 2.048 blok.</string>
 
     <string name="msg_loopback_ok">Loopback terverifikasi (%1$s, %2$d drop, +%3$.1f%% oh)</string>
     <string name="msg_loopback_fail">Loopback gagal: %1$s</string>

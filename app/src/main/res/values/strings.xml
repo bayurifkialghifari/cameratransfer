@@ -102,7 +102,7 @@
     <string name="help_optical_title">2. Homography &amp; Color Calibration</string>
     <string name="help_optical_body">Pure-Kotlin 1:1:3:1:1 finder detection solves a 3×3 DLT perspective homography every frame. Repeated border swatches continuously compensate for white balance, Night Shift, and glare gradients, protected by interleaved Reed-Solomon and CRC-32C.</string>
     <string name="help_privacy_title">3. Strictly Offline &amp; Honest Limits</string>
-    <string name="help_privacy_body">Only the CAMERA permission is declared — zero INTERNET, Wi-Fi, NFC, or Bluetooth. Logs stay in memory only. Real-world throughput is ~1.5–7.5 KB/s depending on profile and lighting, best suited for keys, configs, docs, encrypted archives, and small binaries.</string>
+    <string name="help_privacy_body" formatted="false">Only CAMERA is declared — zero INTERNET, Wi-Fi, NFC, or Bluetooth. Logs stay in memory only.\n\nHonest speed (0% / 35% dropped frames):\n• Robust (100 B/f): ~1.0 / 0.6 KB/s · ~17.5–27 min per 1 MB (max ~200 KB/stream)\n• Balanced (272 B/f): ~3.7 / 2.4 KB/s · ~4.6–7.1 min per 1 MB (max ~544 KB/stream)\n• Turbo (512 B/f): ~7.5 / 4.9 KB/s · ~2.3–3.5 min per 1 MB (max ~1 MB/stream)\n\nTip: Deflate compression shrinks text/JSON 3–5×. Current single-stream cap is 2,048 blocks.</string>
 
     <string name="msg_loopback_ok">Loopback verified (%1$s, %2$d dropped, +%3$.1f%% oh)</string>
     <string name="msg_loopback_fail">Loopback failed: %1$s</string>
