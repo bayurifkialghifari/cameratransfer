@@ -99,7 +99,7 @@ object MatrixLayout {
         // Deterministic Fisher-Yates interleaving scatters burst glare/reflection errors evenly
         // across all Reed-Solomon blocks inside the frame.
         val arr = rawData.toIntArray()
-        val rng = RobustSoliton.Prng((gridSize.toLong() * 0x9E3779B97F4A7C15L) xor 0xC1AB4E20L)
+        val rng = RobustSoliton.Prng((gridSize.toLong() * -0x61c8864680b583ebL) xor 0xC1AB4E20L)
         for (i in arr.size - 1 downTo 1) {
             val j = rng.nextInt(i + 1)
             val tmp = arr[i]

@@ -42,7 +42,7 @@ class FountainEncoder(
 
         // Fisher-Yates shuffle of systematic indices so even partial capture spreads evenly.
         systematicOrder = IntArray(sourceBlocks) { it }
-        val rng = RobustSoliton.Prng(sessionId.toLong() xor 0xA5A5F0F012345678L)
+        val rng = RobustSoliton.Prng(sessionId.toLong() xor -0x5A5A0F0FEDCB9988L)
         for (i in sourceBlocks - 1 downTo 1) {
             val j = rng.nextInt(i + 1)
             val tmp = systematicOrder[i]
