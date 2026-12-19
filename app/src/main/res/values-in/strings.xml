@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AirGapStream</string>
+    <string name="brand_tagline">TRANSFER FOUNTAIN OPTIK</string>
+    <string name="brand_subtitle">Streaming file layar-ke-kamera tanpa jalur balik (zero-ACK) dengan Fountain Codes, kalibrasi warna, dan homografi perspektif real-time.</string>
+
+    <string name="action_send_file">Kirim File</string>
+    <string name="action_send_desc">Pancarkan matriks warna layar</string>
+    <string name="action_receive">Terima</string>
+    <string name="action_receive_desc">Pindai stream via kamera</string>
+    <string name="action_loopback">Loopback</string>
+    <string name="action_loopback_running">Menguji…</string>
+    <string name="action_start_stream">Mulai Stream Optik</string>
+    <string name="action_choose_file">Pilih File</string>
+    <string name="action_change_file">Ganti File</string>
+    <string name="action_save_file">Simpan File</string>
+    <string name="action_discard">Buang</string>
+    <string name="action_unlock">Dekripsi &amp; Verifikasi</string>
+    <string name="action_pause">Jeda</string>
+    <string name="action_resume">Lanjutkan</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_clear">Hapus</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_grant_camera">Izinkan Kamera</string>
+
+    <string name="profile_robust">Kuat</string>
+    <string name="profile_balanced">Seimbang</string>
+    <string name="profile_turbo">Turbo</string>
+    <string name="profile_meta">%1$d warna · %2$d×%2$d · %3$d FPS · ~%4$s/d</string>
+
+    <string name="card_label_session">Transfer sesi</string>
+    <string name="card_label_last_rx">Terakhir diterima</string>
+    <string name="card_label_last_tx">Terakhir dikirim</string>
+    <string name="card_label_last_loop">Loopback terakhir</string>
+    <string name="card_hint_offline">Ketuk untuk log · Offline · Tanpa jaringan</string>
+    <string name="card_meta_entry">%1$s · %2$d blk · %3$s</string>
+
+    <string name="send_sheet_title">Kirim Lewat Layar</string>
+    <string name="send_sheet_hint">Pilih file apa saja (konfigurasi, kunci, gambar, arsip, APK kecil). File tetap di memori lokal selama streaming.</string>
+    <string name="send_opt_compress">Kompres dengan Deflate</string>
+    <string name="send_opt_compress_desc">Otomatis dilewati jika ukuran tidak mengecil</string>
+    <string name="send_opt_encrypt">Enkripsi (AES-256-GCM)</string>
+    <string name="send_opt_encrypt_desc">Derivasi kunci PBKDF2 · tanpa pemulihan sandi</string>
+    <string name="send_passphrase_label">Kata sandi</string>
+    <string name="send_estimate_label">Estimasi stream</string>
+    <string name="send_estimate_value">%1$d blok · %2$s wire · ~%3$s (0%% hilang) / ~%4$s (35%% hilang)</string>
+    <string name="send_size_warning">File besar: transfer layar-ke-kamera akan memakan waktu lama. Gunakan Kuat atau Seimbang agar stabil.</string>
+
+    <string name="tx_phase_systematic">SISTEMATIK</string>
+    <string name="tx_phase_fountain">PARITAS FOUNTAIN</string>
+    <string name="tx_phase_paused">JEDA</string>
+    <string name="tx_hint_tap_hud">Ketuk matriks untuk sembunyikan kontrol · Kecerahan maks aktif</string>
+
+    <string name="rx_searching">Mencari</string>
+    <string name="rx_locked">Terkunci</string>
+    <string name="rx_aim_tip">Sejajarkan 4 penanda sudut layar pengirim di dalam bingkai kamera (15–25 cm).</string>
+    <string name="rx_blocks_progress">%1$d / %2$d blok</string>
+    <string name="rx_stats_line">OK %1$d · RS %2$d · Drop %3$d · Kal %4$d%%</string>
+    <string name="rx_overhead">+%1$.1f%% oh</string>
+    <string name="rx_permission_title">Butuh izin kamera</string>
+    <string name="rx_permission_body">AirGapStream memakai kamera secara offline murni untuk membaca matriks barcode warna. Tidak ada yang direkam atau dikirim.</string>
+    <string name="torch">Lampu kilat</string>
+
+    <string name="reconstructed_title">File Berhasil Direkonstruksi</string>
+    <string name="reconstructed_encrypted_title">Arsip Terenkripsi Siap</string>
+    <string name="reconstructed_verified">SHA-256 terverifikasi</string>
+    <string name="reconstructed_enter_pass">Masukkan kata sandi untuk mendekripsi dan memverifikasi SHA-256.</string>
+    <string name="stat_size">Ukuran</string>
+    <string name="stat_blocks">Blok sumber</string>
+    <string name="stat_frames">Frame terlihat</string>
+    <string name="stat_dropped">Hilang / ditolak</string>
+    <string name="stat_rs_fixed">Byte RS diperbaiki</string>
+    <string name="stat_overhead">Overhead fountain</string>
+    <string name="stat_elapsed">Durasi</string>
+    <string name="stat_rate">Kecepatan efektif</string>
+    <string name="stat_sha256">SHA-256</string>
+    <string name="stat_calibration">Rata-rata kalibrasi</string>
+    <string name="stat_profile">Profil</string>
+
+    <string name="history_title">Log Transfer</string>
+    <string name="history_empty">Belum ada transfer di sesi ini.\nJalankan Loopback atau pindai layar untuk melihat metrik asli.</string>
+    <string name="filter_all">Semua</string>
+    <string name="filter_rx">RX</string>
+    <string name="filter_tx">TX</string>
+    <string name="filter_loopback">Loopback</string>
+    <string name="inspector_title">Inspektor Transfer</string>
+    <string name="clear_log_title">Hapus log sesi?</string>
+    <string name="clear_log_body">Hanya menghapus catatan transfer di memori.</string>
+
+    <string name="menu_title">AirGapStream</string>
+    <string name="menu_loopback">Jalankan Tes Loopback Optik</string>
+    <string name="menu_loopback_desc">Simulasi silau, miring, tint hangat &amp; 35% frame hilang</string>
+    <string name="menu_history">Log Transfer</string>
+    <string name="menu_history_desc">Periksa jumlah blok, koreksi RS, dan hash</string>
+    <string name="menu_help">Cara kerja</string>
+    <string name="menu_help_desc">Fountain codes, kalibrasi &amp; batas offline</string>
+    <string name="menu_clear">Hapus log sesi</string>
+
+    <string name="help_title">Cara Kerja AirGapStream</string>
+    <string name="help_fountain_title">1. Fountain Codes Zero-ACK</string>
+    <string name="help_fountain_body" formatted="false">Memakai kode Systematic Luby Transform (LT) dengan distribusi Robust Soliton dan eliminasi Gauss GF(2) on-the-fly. Pengirim memutar blok tanpa jalur balik; walau 30–50% frame hilang, file tetap utuh 100% begitu rank mencapai K.</string>
+    <string name="help_optical_title">2. Homografi &amp; Kalibrasi Warna</string>
+    <string name="help_optical_body">Deteksi finder 1:1:3:1:1 murni Kotlin menyelesaikan homografi perspektif DLT 3×3 di tiap frame. Patch warna di keempat tepi mengkompensasi white balance, Night Shift, dan silau, dilindungi Reed-Solomon terinterleave serta CRC-32C.</string>
+    <string name="help_privacy_title">3. Offline Murni &amp; Batas Nyata</string>
+    <string name="help_privacy_body">Hanya memakai izin CAMERA — tanpa INTERNET, Wi-Fi, NFC, atau Bluetooth. Log hanya di memori. Kecepatan nyata ~1.5–7.5 KB/d tergantung profil &amp; cahaya, ideal untuk kunci, konfigurasi, dokumen, arsip terenkripsi, dan biner kecil.</string>
+
+    <string name="msg_loopback_ok">Loopback terverifikasi (%1$s, %2$d drop, +%3$.1f%% oh)</string>
+    <string name="msg_loopback_fail">Loopback gagal: %1$s</string>
+    <string name="msg_file_saved">Tersimpan %1$s</string>
+    <string name="msg_file_error">Kesalahan file: %1$s</string>
+    <string name="msg_log_cleared">Log sesi dihapus</string>
+    <string name="msg_passphrase_empty">Masukkan kata sandi atau matikan enkripsi</string>
+    <string name="msg_no_browser">Tidak ada browser</string>
+
+    <string name="github">GitHub</string>
+    <string name="help">Cara kerja</string>
+    <string name="menu">Menu</string>
+    <string name="back">Kembali</string>
+</resources>
