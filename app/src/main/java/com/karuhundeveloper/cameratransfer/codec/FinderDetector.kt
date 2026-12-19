@@ -58,10 +58,10 @@ object FinderDetector {
             }
         }
 
-        // Window radius tuned relative to frame dimension (~5% of min side).
-        val winRadius = (min(width, height) / 22).coerceIn(10, 42)
+        // Window radius tuned relative to frame dimension (~6% of min side).
+        val winRadius = (min(width, height) / 16).coerceIn(12, 56)
         val binary = BooleanArray(width * height) // true = dark (black)
-        val bias = 10
+        val bias = 6
         for (y in 0 until height) {
             val y0 = max(0, y - winRadius)
             val y1 = min(height - 1, y + winRadius)
@@ -77,13 +77,13 @@ object FinderDetector {
                     integral[row1 + x0] + integral[row0 + x0]
                 val mean = sum / area
                 val lum = luma[srcOff + x].toInt() and 0xFF
-                binary[outOff + x] = lum < (mean - bias) && lum < 210
+                binary[outOff + x] = lum < (mean - bias) && lum < 228
             }
         }
 
         // Scan horizontal lines for 1:1:3:1:1 dark-light-dark-light-dark pattern.
         val candidates = ArrayList<FinderCandidate>()
-        val skipRows = max(1, min(width, height) / 160)
+        val skipRows = max(1, min(width, height) / 220)
         val counts = IntArray(5)
 
         var y = skipRows
@@ -146,10 +146,10 @@ object FinderDetector {
         }
         if (total < 7) return false
         val moduleSize = total / 7f
-        val maxVariance = moduleSize * 0.58f
+        val maxVariance = moduleSize * 0.72f
         return abs(moduleSize - counts[0]) < maxVariance &&
             abs(moduleSize - counts[1]) < maxVariance &&
-            abs(3f * moduleSize - counts[2]) < maxVariance * 2.1f &&
+            abs(3f * moduleSize - counts[2]) < maxVariance * 2.35f &&
             abs(moduleSize - counts[3]) < maxVariance &&
             abs(moduleSize - counts[4]) < maxVariance
     }
@@ -271,9 +271,9 @@ object FinderDetector {
         while (cy + i < h && cx + i < w && binary[(cy + i) * w + (cx + i)]) { counts[4]++; i++ }
 
         val total = counts[0] + counts[1] + counts[2] + counts[3] + counts[4]
-        if (total < 7) return false
+        if (total < 6) return false
         val mod = total / 7f
-        return abs(mod - expectedMod * 1.414f) < expectedMod * 1.2f &&
+        return abs(mod - expectedMod * 1.414f) < expectedMod * 2.0f &&
             counts[0] > 0 && counts[1] > 0 && counts[2] > 0 && counts[3] > 0 && counts[4] > 0
     }
 

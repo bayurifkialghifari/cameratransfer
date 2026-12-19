@@ -49,7 +49,7 @@ object MatrixDecoder {
             homography = quad.homography,
             sampleRgb = sampleRgb,
         )
-        if (cal.confidence < 0.22f) {
+        if (cal.confidence < 0.12f) {
             return DecodeOutcome.Rejected(
                 reason = RejectReason.LOW_CALIBRATION,
                 quad = quad,
