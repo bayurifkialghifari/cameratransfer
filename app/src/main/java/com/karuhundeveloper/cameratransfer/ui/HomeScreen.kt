@@ -22,7 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.QrCodeScanner
-import androidx.compose.material.icons.rounded.ScreenShare
+import androidx.compose.material.icons.automirrored.rounded.ScreenShare
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -155,7 +155,7 @@ fun HomeScreen(
                     PrimaryActionCard(
                         title = stringResource(R.string.action_send_file),
                         subtitle = stringResource(R.string.action_send_desc),
-                        icon = Icons.Rounded.ScreenShare,
+                        icon = Icons.AutoMirrored.Rounded.ScreenShare,
                         filled = true,
                         onClick = onOpenSend,
                         modifier = Modifier.weight(1f),

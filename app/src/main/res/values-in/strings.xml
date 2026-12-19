@@ -89,7 +89,7 @@
 
     <string name="menu_title">AirGapStream</string>
     <string name="menu_loopback">Jalankan Tes Loopback Optik</string>
-    <string name="menu_loopback_desc">Simulasi silau, miring, tint hangat &amp; 35% frame hilang</string>
+    <string name="menu_loopback_desc" formatted="false">Simulasi silau, miring, tint hangat &amp; 35% frame hilang</string>
     <string name="menu_history">Log Transfer</string>
     <string name="menu_history_desc">Periksa jumlah blok, koreksi RS, dan hash</string>
     <string name="menu_help">Cara kerja</string>

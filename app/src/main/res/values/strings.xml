@@ -89,7 +89,7 @@
 
     <string name="menu_title">AirGapStream</string>
     <string name="menu_loopback">Run Optical Loopback Test</string>
-    <string name="menu_loopback_desc">Simulates glare, tilt, warm tint &amp; 35% dropped frames</string>
+    <string name="menu_loopback_desc" formatted="false">Simulates glare, tilt, warm tint &amp; 35% dropped frames</string>
     <string name="menu_history">Transfer Log</string>
     <string name="menu_history_desc">Inspect block counts, RS fixes, and hashes</string>
     <string name="menu_help">How it works</string>
