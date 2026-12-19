@@ -67,6 +67,9 @@
     <string name="reconstructed_encrypted_title">Arsip Terenkripsi Siap</string>
     <string name="reconstructed_verified">SHA-256 terverifikasi</string>
     <string name="reconstructed_enter_pass">Masukkan kata sandi untuk mendekripsi dan memverifikasi SHA-256.</string>
+    <string name="preview_label">Pratinjau</string>
+    <string name="preview_truncated">Menampilkan 8 KB pertama — simpan file untuk melihat seluruh isi.</string>
+    <string name="preview_unavailable">Pratinjau tidak tersedia untuk file ini.</string>
     <string name="stat_size">Ukuran</string>
     <string name="stat_blocks">Blok sumber</string>
     <string name="stat_frames">Frame terlihat</string>

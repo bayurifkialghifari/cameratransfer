@@ -67,6 +67,9 @@
     <string name="reconstructed_encrypted_title">Encrypted Archive Ready</string>
     <string name="reconstructed_verified">SHA-256 verified</string>
     <string name="reconstructed_enter_pass">Enter passphrase to decrypt and verify SHA-256.</string>
+    <string name="preview_label">Preview</string>
+    <string name="preview_truncated">Showing first 8 KB — save file to view full contents.</string>
+    <string name="preview_unavailable">Preview unavailable for this file.</string>
     <string name="stat_size">Size</string>
     <string name="stat_blocks">Source blocks</string>
     <string name="stat_frames">Frames seen</string>

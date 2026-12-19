@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Lock
@@ -79,6 +81,7 @@ fun ReconstructedSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp)
                 .padding(bottom = 28.dp),
         ) {
@@ -104,6 +107,16 @@ fun ReconstructedSheet(
                     ),
                     style = MaterialTheme.typography.headlineSmall,
                     color = palette.text,
+                )
+            }
+
+            val readyForPreview = unpacked
+            if (readyForPreview != null) {
+                Spacer(modifier = Modifier.height(12.dp))
+                ReceivedFilePreview(
+                    fileName = readyForPreview.fileName,
+                    mimeType = readyForPreview.mimeType,
+                    bytes = readyForPreview.payload,
                 )
             }
 
