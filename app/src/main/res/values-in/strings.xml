@@ -55,7 +55,9 @@
     <string name="rx_locked">Terkunci</string>
     <string name="rx_aim_tip">Sejajarkan 4 penanda sudut layar pengirim di dalam bingkai kamera (15–25 cm).</string>
     <string name="rx_blocks_progress">%1$d / %2$d blok</string>
-    <string name="rx_stats_line">OK %1$d · RS %2$d · Drop %3$d · Kal %4$d%%</string>
+    <string name="rx_stats_line">OK %1$d · RS %2$d · Kal %3$d%%</string>
+    <string name="rx_drop_breakdown">Quad %1$d · Kal %2$d · RS %3$d · CRC %4$d</string>
+    <string name="rx_profile_hint">Samakan profil pengirim:</string>
     <string name="rx_overhead">+%1$.1f%% oh</string>
     <string name="rx_permission_title">Butuh izin kamera</string>
     <string name="rx_permission_body">CameraTransfer memakai kamera secara offline murni untuk membaca matriks barcode warna. Tidak ada yang direkam atau dikirim.</string>

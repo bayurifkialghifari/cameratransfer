@@ -127,6 +127,10 @@ fun AirGapRoot(
                 profile = ui.profile,
                 rx = ui.rx,
                 hasCameraPermission = hasCameraPermission,
+                onSelectProfile = { p ->
+                    AppState.setProfile(p)
+                    Prefs.saveProfile(context, p)
+                },
                 onRequestPermission = onRequestCameraPermission,
                 onClose = {
                     AppState.resetRx()

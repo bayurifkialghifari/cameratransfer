@@ -55,7 +55,9 @@
     <string name="rx_locked">Locked</string>
     <string name="rx_aim_tip">Align all 4 corner finders of the transmitter screen inside the frame (15–25 cm).</string>
     <string name="rx_blocks_progress">%1$d / %2$d blocks</string>
-    <string name="rx_stats_line">OK %1$d · RS %2$d · Drop %3$d · Cal %4$d%%</string>
+    <string name="rx_stats_line">OK %1$d · RS %2$d · Cal %3$d%%</string>
+    <string name="rx_drop_breakdown">NoQuad %1$d · Cal %2$d · RS %3$d · CRC %4$d</string>
+    <string name="rx_profile_hint">Match sender profile:</string>
     <string name="rx_overhead">+%1$.1f%% oh</string>
     <string name="rx_permission_title">Camera access needed</string>
     <string name="rx_permission_body">CameraTransfer uses the camera strictly offline to decode color barcode streams. Nothing is recorded or uploaded.</string>

@@ -3,6 +3,7 @@ package com.karuhundeveloper.cameratransfer.ui
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.pm.PackageManager
+import android.util.Size
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.WindowManager
@@ -12,10 +13,13 @@ import androidx.camera.core.CameraSelector
 import androidx.camera.core.FocusMeteringAction
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
+import androidx.camera.core.resolutionselector.ResolutionSelector
+import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -89,6 +93,7 @@ fun ReceiveScreen(
     profile: TransferProfile,
     rx: RxUiSnapshot,
     hasCameraPermission: Boolean,
+    onSelectProfile: (TransferProfile) -> Unit,
     onRequestPermission: () -> Unit,
     onClose: () -> Unit,
 ) {
@@ -193,6 +198,14 @@ fun ReceiveScreen(
         }
     }
 
+    DisposableEffect(profile) {
+        if (analyzer.profile != profile) {
+            analyzer.profile = profile
+            analyzer.resetSession()
+        }
+        onDispose {}
+    }
+
     val previewView = remember {
         PreviewView(context).apply {
             scaleType = PreviewView.ScaleType.FILL_CENTER
@@ -213,7 +226,16 @@ fun ReceiveScreen(
                 val preview = Preview.Builder().build().also {
                     it.setSurfaceProvider(previewView.surfaceProvider)
                 }
+                val resolutionSelector = ResolutionSelector.Builder()
+                    .setResolutionStrategy(
+                        ResolutionStrategy(
+                            Size(1280, 720),
+                            ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER,
+                        ),
+                    )
+                    .build()
                 val analysis = ImageAnalysis.Builder()
+                    .setResolutionSelector(resolutionSelector)
                     .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                     .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_YUV_420_888)
                     .build()
@@ -433,21 +455,20 @@ fun ReceiveScreen(
                 }
 
                 Spacer(modifier = Modifier.height(10.dp))
-                val drops = rx.noQuadDrops + rx.calibrationDrops + rx.rsDrops + rx.crcDrops
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         text = stringResource(
                             R.string.rx_stats_line,
                             rx.acceptedFrames,
                             rx.rsErrorsCorrected,
-                            drops,
                             (rx.calibrationConfidence * 100f).roundToInt(),
                         ),
                         style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
-                        color = Color(0xFFA0AEC8),
+                        color = Color(0xFFD6DEEE),
                     )
                     if (prog != null && prog.overheadRatio > 0f) {
                         Text(
@@ -455,6 +476,51 @@ fun ReceiveScreen(
                             style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
                             color = Color(0xFFA0AEC8),
                         )
+                    }
+                }
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = stringResource(
+                        R.string.rx_drop_breakdown,
+                        rx.noQuadDrops,
+                        rx.calibrationDrops,
+                        rx.rsDrops,
+                        rx.crcDrops,
+                    ),
+                    style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
+                    color = Color(0xFF9699A1),
+                )
+
+                // Quick inline profile switcher so sender/receiver always match without leaving camera
+                if (prog == null) {
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.rx_profile_hint),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = Color(0xFF9699A1),
+                        )
+                        TransferProfile.entries.forEach { p ->
+                            val selected = p == profile
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = if (selected) Color(0xFFF06A3E) else Color(0xFF23252C),
+                                modifier = Modifier.clickable { onSelectProfile(p) },
+                            ) {
+                                Text(
+                                    text = profileLabel(p),
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                    ),
+                                    color = if (selected) Color(0xFF140B07) else Color(0xFFD6DEEE),
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                )
+                            }
+                        }
                     }
                 }
             }
